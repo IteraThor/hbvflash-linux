@@ -6,7 +6,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 pub const USAGE: &str = "\
-hbvflash – firmware flasher for HBV USB cameras (Realtek RTS5842)
+hbvflash – firmware flasher for HBV USB cameras (Realtek RTS5842 / RTS5829)
 
 usage:
   hbvflash                                  open the window
@@ -20,6 +20,8 @@ usage:
   hbvflash enter <port>                     switch a camera to update mode (ROM loader)
   hbvflash info <port>                      details of a camera in update mode
   hbvflash reboot <port>                    leave update mode, start the camera's firmware
+  hbvflash selftest <port>                  test unprotect + a write in the unused end of the flash
+  hbvflash probe <port>                     read-only chip/flash details of any camera (for bug reports)
   hbvflash install-rule                     install the USB permission rule (needs admin rights)
 
 <port> is the USB port as `hbvflash list` shows it, e.g. 1-2 or 3-1.4.
@@ -170,6 +172,11 @@ pub fn run(args: &[String]) -> i32 {
         }),
         "info" => one_port(rest).and_then(|p| flash::loader_info(&p).map(|i| println!("{}", i)).map_err(|e| e.0)),
         "reboot" => one_port(rest).and_then(|p| flash::reboot(&p, &mut Report::new(&mut f)).map(|_| ()).map_err(|e| e.0)),
+        "selftest" => one_port(rest).and_then(|p| {
+            need_rule();
+            flash::selftest(&p, &mut Report::new(&mut f)).map(|_| println!("selftest OK")).map_err(|e| e.0)
+        }),
+        "probe" => one_port(rest).and_then(|p| flash::probe(&p).map(|l| l.iter().for_each(|s| println!("{}", s))).map_err(|e| e.0)),
         "install-rule" => udev::install().map(|_| println!("installed {}", udev::RULE_PATH)),
         "-h" | "--help" | "help" => {
             println!("{}", USAGE);

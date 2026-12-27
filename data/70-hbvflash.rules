@@ -1,3 +1,5 @@
 # hbvflash: lets the logged-in desktop user flash HBV / Realtek RTS5842 cameras.
-# Matches only the chip's ROM update mode (0bda:5842 "USB Boot"); the running camera is not affected.
+# Matches only the chips' ROM update mode ("USB Boot": 0bda:5842 = RTS5842, 0bda:5829 = RTS5829);
+# the running camera is not affected.
 SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0bda", ATTR{idProduct}=="5842", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0bda", ATTR{idProduct}=="5829", TAG+="uaccess"

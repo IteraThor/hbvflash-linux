@@ -8,15 +8,15 @@ use std::path::{Path, PathBuf};
 
 const SYSFS: &str = "/sys/bus/usb/devices";
 
-/// Mask-ROM loader of the Realtek RTS5842 ("Generic" / "USB Boot").
-pub const LOADER_ID: (u16, u16) = (0x0BDA, 0x5842);
+/// Mask-ROM loaders ("Generic" / "USB Boot"): RTS5842 (1V3 OV2710 boards) and RTS5829 (1V4 boards).
+pub const LOADER_IDS: &[(u16, u16)] = &[(0x0BDA, 0x5842), (0x0BDA, 0x5829)];
 
 /// GUID of the Realtek extension unit {1229a78c-47b4-4094-b0ce-db07386fb938}, as it appears in the descriptors.
 const REALTEK_XU_GUID: [u8; 16] =
     [0x8c, 0xa7, 0x29, 0x12, 0xb4, 0x47, 0x94, 0x40, 0xb0, 0xce, 0xdb, 0x07, 0x38, 0x6f, 0xb9, 0x38];
 
 /// Cameras on which entering the loader from the running firmware is verified.
-const VERIFIED: &[(u16, u16)] = &[(0x0BDC, 0x2710)];
+const VERIFIED: &[(u16, u16)] = &[(0x0BDC, 0x2710), (0x0BDC, 0x0010)];
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Mode {
@@ -119,7 +119,7 @@ fn read_device(dir: &Path) -> Option<Device> {
     if !contains(&desc, &REALTEK_XU_GUID) {
         return None;
     }
-    let mode = if (vid, pid) == LOADER_ID { Mode::Loader } else { Mode::Camera };
+    let mode = if LOADER_IDS.contains(&(vid, pid)) { Mode::Loader } else { Mode::Camera };
     Some(Device {
         video: if mode == Mode::Camera { video_node(dir, &port) } else { None },
         busnum: attr(dir, "busnum").parse().unwrap_or(0),

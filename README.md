@@ -1,11 +1,10 @@
 # hbvflash-linux
 
-Flash the firmware of HBV USB cameras on Linux – no Windows, no `UvcCamDownload.exe`.
+A Linux app to flash the firmware of HBV USB cameras.
 The program is called `hbvflash` (**HBV Flasher** in your app menu).
 
-HBV cameras (the OV2710 cameras sold for Autodarts DIY boards, among others) use a Realtek RTS5842 USB bridge.
-The vendor's update tool only runs on Windows. hbvflash does the same job on Linux, talking to the chip directly
-over USB: pick your cameras, pick a `.rfw` firmware file, press **Flash**.
+HBV cameras (the cameras sold for Autodarts DIY boards, among others) use a Realtek RTS5842 or RTS5829 USB bridge.
+hbvflash talks to the chip directly over USB: pick your cameras, pick a `.rfw` firmware file, press **Flash**.
 
 - Window and command line in one small program
 - Flashes several cameras in one go
@@ -18,13 +17,17 @@ over USB: pick your cameras, pick a `.rfw` firmware file, press **Flash**.
 
 | Camera | USB ID | Status |
 | --- | --- | --- |
-| HBV OV2710 (Realtek RTS5842, chip revision 0x6010) | `0bdc:2710` | tested |
-| Other HBV cameras with an RTS5842 | various | shown with "not tested yet"; the chip checks below still apply |
+| HBV OV2710, 1V3 board (Realtek RTS5842, chip revision 0x6010) | `0bdc:2710` | tested |
+| HBVCAM-F2655HD "Autodarts DIY Cam", 1V4 1024P board (Realtek RTS5829, chip revision 0xF000) | `0bdc:0010` (V0003), `0bdc:0011` (V0004) | tested: V0003 → V0004 on three cameras |
+| Other HBV cameras with one of these chips | various | shown with "not tested yet"; the chip checks below still apply |
 
-Before erasing anything hbvflash checks, in update mode, that the chip is an RTS5842 (revision 0x6010 or 0x9010)
-with a known flash chip, and that the firmware file is an RTS5842 image. Anything else is refused.
+Before erasing anything hbvflash checks, in update mode, that the chip is a known one (RTS5842 revision 0x6010 /
+0x9010, or RTS5829 revision 0xF000) with a known flash chip, and that the firmware file is an image for exactly that
+chip. Anything else is refused. `hbvflash selftest <port>` checks that the flash can be unlocked and written,
+using only the unused end of the flash.
 
-Firmware files are **not** included. Use the `.rfw` file your camera vendor gave you, or a backup hbvflash made.
+Firmware files are in [`firmware/`](firmware/), one folder per camera model. You can also use a `.rfw` file
+from your camera vendor, or a backup hbvflash made.
 
 ## Install
 
@@ -54,8 +57,9 @@ a USB permission rule (asks for your password once). `./uninstall.sh` removes it
 ### Why the USB rule?
 
 To be flashed, the camera switches into the chip's built-in update mode, where it shows up as `0bda:5842`
-"USB Boot" instead of a webcam. Linux gives normal users no access to such a device. The rule
-(`/etc/udev/rules.d/70-hbvflash.rules`) gives the logged-in user access to exactly this one USB ID, nothing else.
+or `0bda:5829` "USB Boot" instead of a webcam. Linux gives normal users no access to such a device. The rule
+(`/etc/udev/rules.d/70-hbvflash.rules`) gives the logged-in user access to exactly these two USB IDs, nothing else.
+If you installed an older version, run `./install.sh` again so the rule gets the second ID.
 The window offers to install it for you if it is missing.
 
 ## Usage
