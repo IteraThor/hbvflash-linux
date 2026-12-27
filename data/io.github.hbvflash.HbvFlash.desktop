@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HBV Flasher
+Comment=Flash the firmware of HBV USB cameras
+Exec=hbvflash
+Icon=camera-web
+Terminal=false
+Categories=Utility;HardwareSettings;
+Keywords=camera;firmware;flash;autodarts;hbv;realtek;
+StartupNotify=true
