@@ -1,6 +1,6 @@
 # Firmware
 
-One folder per camera model. Flash a file with the **HBV Flasher** window or with
+One folder per camera model. Flash a file with the **HBV Flasher** app or with
 `hbvflash flash <port> <file>`. hbvflash refuses a file that doesn't match the camera's chip.
 
 ## HBVCAM-F2655HD-1V4

@@ -1,4 +1,4 @@
-//! Command line: the same jobs as the window, for scripts and for people who prefer a terminal.
+//! Command line: the same jobs as the desktop app, for scripts and for people who prefer a terminal.
 use crate::flash::{self, Ev, Image, Options, Report};
 use crate::usb::{self, Mode};
 use crate::udev;
@@ -9,7 +9,7 @@ pub const USAGE: &str = "\
 hbvflash – firmware flasher for HBV USB cameras (Realtek RTS5842 / RTS5829)
 
 usage:
-  hbvflash                                  open the window
+  hbvflash                                  open the desktop app
   hbvflash list                             list the cameras and their USB ports
   hbvflash check <firmware.rfw>             check a firmware file without touching a camera
   hbvflash flash <port>... <firmware.rfw>   back up, flash and restart the cameras (port \"all\" = every camera)

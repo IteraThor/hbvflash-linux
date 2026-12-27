@@ -6,7 +6,7 @@ The program is called `hbvflash` (**HBV Flasher** in your app menu).
 HBV cameras (the cameras sold for Autodarts DIY boards, among others) use a Realtek RTS5842 or RTS5829 USB bridge.
 hbvflash talks to the chip directly over USB: pick your cameras, pick a `.rfw` firmware file, press **Flash**.
 
-- Window and command line in one small program
+- Desktop app and command line in one small program
 - Flashes several cameras in one go
 - Saves each camera's current firmware before touching it
 - Safe against interruptions: the camera only boots the new firmware after all of it has been written and
@@ -60,11 +60,11 @@ To be flashed, the camera switches into the chip's built-in update mode, where i
 or `0bda:5829` "USB Boot" instead of a webcam. Linux gives normal users no access to such a device. The rule
 (`/etc/udev/rules.d/70-hbvflash.rules`) gives the logged-in user access to exactly these two USB IDs, nothing else.
 If you installed an older version, run `./install.sh` again so the rule gets the second ID.
-The window offers to install it for you if it is missing.
+The app offers to install it for you if it is missing.
 
 ## Usage
 
-### Window
+### Desktop app
 
 Start **HBV Flasher** (or run `hbvflash` without arguments).
 
@@ -98,7 +98,7 @@ Before erasing, hbvflash reads the camera's whole flash and saves it to
 
 - **The camera shows up as "Camera in update mode"**: its flash has no complete firmware (a flash was
   interrupted). Select it and flash again; it does not need to be a working camera for that.
-- **"no permission for /dev/bus/usb/…"**: the USB rule is missing. Install it from the window or with
+- **"no permission for /dev/bus/usb/…"**: the USB rule is missing. Install it from the app or with
   `hbvflash install-rule`.
 - **A camera was put into update mode but you don't want to flash it**: press **Restart** next to it, or unplug
   and replug it. Entering update mode alone changes nothing on the camera.
